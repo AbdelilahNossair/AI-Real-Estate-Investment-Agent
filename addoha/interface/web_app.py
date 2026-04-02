@@ -513,315 +513,414 @@ def _sidebar():
 # PAGE: Home (Landing)
 # ─────────────────────────────────────────────────────────────────────────────
 def page_home():
-    # ── Hero ─────────────────────────────────────────────────────────────────
+    # ── Hero (full-bleed dark panel) ──────────────────────────────────────────
+    hero_stats_html = ""
+    for i, (v, lbl) in enumerate([
+        ("0.998", "ROI R²"), ("0.957", "Risk F1"),
+        ("0.982", "TTP R²"), ("8,000", "Training Samples"),
+    ]):
+        br = "border-right:1px solid #2A2A2A;" if i < 3 else ""
+        hero_stats_html += (
+            f'<div style="padding:1.1rem 1.75rem;{br}background:#1C1C1C">'
+            f'<div style="font-size:1.75rem;font-weight:800;color:#FFFFFF;'
+            f'letter-spacing:-0.04em;line-height:1">{v}</div>'
+            f'<div style="font-size:0.62rem;font-weight:600;letter-spacing:0.1em;'
+            f'text-transform:uppercase;color:#555;margin-top:5px">{lbl}</div>'
+            f'</div>'
+        )
+
     st.markdown(f"""
-    <div class="addoha-hero">
-        <div class="hero-eyebrow" style="font-size:0.7rem;font-weight:600;
-                    letter-spacing:0.14em;text-transform:uppercase;margin-bottom:14px">
-            Groupe Addoha &nbsp;·&nbsp; Capstone AI Project
+    <div style="background:#141414;padding:4.5rem 3rem 4rem;
+                border-bottom:3px solid {GOLD};">
+        <div style="display:inline-flex;align-items:center;gap:8px;
+                    background:rgba(232,160,32,0.10);
+                    border:1px solid rgba(232,160,32,0.25);
+                    border-radius:2px;padding:5px 14px;margin-bottom:36px">
+            <span style="width:5px;height:5px;background:{GOLD};border-radius:50%;
+                         display:inline-block;flex-shrink:0"></span>
+            <span style="font-size:0.63rem;font-weight:700;letter-spacing:0.15em;
+                         text-transform:uppercase;color:{GOLD}">
+                Groupe Addoha &nbsp;·&nbsp; AI Capstone Project &nbsp;·&nbsp; 2026
+            </span>
         </div>
-        <div class="hero-title" style="font-size:3rem;font-weight:700;
-                    line-height:1.1;letter-spacing:-0.03em;margin-bottom:16px">
-            AI Investment<br>Decision Agent
+        <div style="font-size:3.75rem;font-weight:800;color:#FFFFFF;
+                    line-height:1.0;letter-spacing:-0.04em;margin-bottom:1.5rem">
+            AI Investment<br>
+            <span style="color:{GOLD}">Decision Agent</span>
         </div>
-        <div class="hero-subtitle" style="font-size:1rem;max-width:520px;
-                    line-height:1.65;margin-bottom:2rem;font-weight:300">
-            Machine-learning analysis for real estate investment decisions across
-            Morocco's 8 key regions. ROI prediction, risk classification, and
-            explainable recommendations — in seconds.
+        <div style="font-size:1rem;font-weight:300;color:#909090;line-height:1.75;
+                    max-width:560px;margin-bottom:3rem">
+            End-to-end machine learning for Moroccan real estate investment analysis.
+            Predict ROI, classify risk, estimate time-to-profit, and get explainable
+            Pursue&nbsp;/&nbsp;Adjust&nbsp;/&nbsp;Reject recommendations — in under 2 seconds.
         </div>
-        <div style="display:flex;gap:1.5rem;flex-wrap:wrap;
-                    border-top:1px solid #3D3D3D;padding-top:1.5rem">
-            <div>
-                <div class="hero-stat-num" style="font-size:1.6rem;font-weight:700;
-                            letter-spacing:-0.02em">0.998</div>
-                <div class="hero-stat-label" style="font-size:0.72rem;margin-top:2px;
-                            letter-spacing:0.04em;text-transform:uppercase">ROI R²</div>
-            </div>
-            <div style="width:1px;background:#3D3D3D;align-self:stretch"></div>
-            <div>
-                <div class="hero-stat-num" style="font-size:1.6rem;font-weight:700;
-                            letter-spacing:-0.02em">0.957</div>
-                <div class="hero-stat-label" style="font-size:0.72rem;margin-top:2px;
-                            letter-spacing:0.04em;text-transform:uppercase">Risk F1</div>
-            </div>
-            <div style="width:1px;background:#3D3D3D;align-self:stretch"></div>
-            <div>
-                <div class="hero-stat-num" style="font-size:1.6rem;font-weight:700;
-                            letter-spacing:-0.02em">0.979</div>
-                <div class="hero-stat-label" style="font-size:0.72rem;margin-top:2px;
-                            letter-spacing:0.04em;text-transform:uppercase">Rec. Accuracy</div>
-            </div>
-            <div style="width:1px;background:#3D3D3D;align-self:stretch"></div>
-            <div>
-                <div class="hero-stat-num" style="font-size:1.6rem;font-weight:700;
-                            letter-spacing:-0.02em">8</div>
-                <div class="hero-stat-label" style="font-size:0.72rem;margin-top:2px;
-                            letter-spacing:0.04em;text-transform:uppercase">Regions</div>
-            </div>
+        <div style="display:flex;border:1px solid #2A2A2A;border-radius:3px;
+                    overflow:hidden;width:fit-content">
+            {hero_stats_html}
         </div>
     </div>
     """, unsafe_allow_html=True)
 
-    # ── About: Addoha + Agent ─────────────────────────────────────────────────
-    left, right = st.columns(2, gap="large")
+    st.markdown("<div style='height:2.5rem'></div>", unsafe_allow_html=True)
 
-    with left:
+    # ── Company + Agent ────────────────────────────────────────────────────────
+    lc, rc = st.columns(2, gap="large")
+
+    company_facts_html = ""
+    for v, lbl in [
+        ("150,000+", "Units Delivered"),
+        ("8", "Moroccan Regions"),
+        ("400,000+", "Housing Deficit (units)"),
+        ("38 yrs", "Market Experience"),
+    ]:
+        company_facts_html += (
+            f'<div style="background:#FFFFFF;padding:1rem 1.1rem">'
+            f'<div style="font-size:1.4rem;font-weight:700;color:{CHARCOAL};'
+            f'letter-spacing:-0.02em;line-height:1">{v}</div>'
+            f'<div style="font-size:0.72rem;color:{GRAY_MID};margin-top:4px;font-weight:500">{lbl}</div>'
+            f'</div>'
+        )
+
+    with lc:
         st.markdown(f"""
-        <div class="content-block">
-            <div class="section-label">The Company</div>
-            <div class="content-block-title">About Groupe Addoha</div>
-            <div class="content-block-body">
-                <strong>Groupe Addoha</strong> is Morocco's leading real estate developer,
-                founded in 1988 by Anas Sefrioui. With operations spanning the full spectrum —
-                from social housing to premium residences — Addoha has delivered over
-                <strong>150,000 housing units</strong> across Morocco and West Africa.
-                <br><br>
-                Listed on the Casablanca Stock Exchange, the group operates in 8 Moroccan
-                regions, addressing the country's chronic housing deficit estimated at
-                400,000+ units.
+        <div style="border-left:3px solid {GOLD};padding-left:1.25rem;margin-bottom:1.75rem">
+            <div style="font-size:0.63rem;font-weight:700;letter-spacing:0.12em;
+                        text-transform:uppercase;color:{GOLD};margin-bottom:8px">The Company</div>
+            <div style="font-size:1.2rem;font-weight:700;color:{CHARCOAL};
+                        letter-spacing:-0.02em;margin-bottom:0.9rem">Groupe Addoha</div>
+            <div style="font-size:0.875rem;color:{GRAY_DARK};line-height:1.8">
+                Morocco's leading real estate developer, founded in 1988 by Anas Sefrioui.
+                Listed on the Casablanca Stock Exchange, Addoha covers the full housing
+                spectrum — from government-subsidised social units to premium residences —
+                addressing a housing deficit exceeding 400,000 units nationwide.
             </div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:1px;
+                    background:#E8E8E8;border:1px solid #E8E8E8;
+                    border-radius:4px;overflow:hidden">
+            {company_facts_html}
         </div>
         """, unsafe_allow_html=True)
 
-    with right:
+    output_rows_html = ""
+    for icon, label, desc in [
+        ("▸", "Predicted ROI", "Actual return after hidden market shocks — cycles, overruns, delays"),
+        ("▸", "Risk Level", "Low / Medium / High classification via LightGBM"),
+        ("▸", "Time to Profit", "Months until break-even via XGBoost regression"),
+        ("▸", "Recommendation", "Pursue / Adjust / Reject with confidence score"),
+    ]:
+        output_rows_html += (
+            f'<div style="display:flex;gap:0.9rem;padding:0.85rem 0;'
+            f'border-bottom:1px solid #F2F2F2">'
+            f'<div style="color:{GOLD};font-size:0.85rem;flex-shrink:0;padding-top:2px">{icon}</div>'
+            f'<div>'
+            f'<div style="font-size:0.875rem;font-weight:600;color:{CHARCOAL};'
+            f'letter-spacing:-0.01em;margin-bottom:2px">{label}</div>'
+            f'<div style="font-size:0.78rem;color:{GRAY_MID};line-height:1.5">{desc}</div>'
+            f'</div></div>'
+        )
+
+    with rc:
         st.markdown(f"""
-        <div class="content-block">
-            <div class="section-label">The Model</div>
-            <div class="content-block-title">About the AI Agent</div>
-            <div class="content-block-body">
-                Four trained ML models analyse any proposed project and deliver four
-                outputs simultaneously:
-                <br><br>
-                <strong>Predicted ROI</strong> — actual return after market shocks<br>
-                <strong>Risk Level</strong> — Low / Medium / High classification<br>
-                <strong>Time to Profit</strong> — months until break-even<br>
-                <strong>Recommendation</strong> — Pursue / Adjust / Reject
-                <br><br>
-                Every prediction includes SHAP explanations and an auditable
-                rule-based decision matrix as a safety guardrail.
-            </div>
+        <div style="border-left:3px solid #E0E0E0;padding-left:1.25rem">
+            <div style="font-size:0.63rem;font-weight:700;letter-spacing:0.12em;
+                        text-transform:uppercase;color:{GOLD};margin-bottom:8px">The Model</div>
+            <div style="font-size:1.2rem;font-weight:700;color:{CHARCOAL};
+                        letter-spacing:-0.02em;margin-bottom:0.25rem">4 Simultaneous Outputs</div>
+            <div style="font-size:0.8rem;color:{GRAY_MID};margin-bottom:0.75rem">
+                Every analysis delivers a complete investment picture.</div>
+            {output_rows_html}
+        </div>
+        <div style="margin-top:1.25rem;padding:1rem 1.25rem;
+                    background:#F8F8F8;border-left:3px solid {CHARCOAL};
+                    font-size:0.8rem;color:{GRAY_DARK};line-height:1.65">
+            <strong>SHAP explainability</strong> on every prediction. Auditable
+            rule-based guardrails as safety net.
+            <span style="color:{GOLD};font-weight:600"> Zero black-box decisions.</span>
         </div>
         """, unsafe_allow_html=True)
 
-    st.markdown("<div style='margin-top:2.5rem'></div>", unsafe_allow_html=True)
+    st.markdown("<div style='height:2.5rem'></div>", unsafe_allow_html=True)
 
-    # ── How it works ─────────────────────────────────────────────────────────
+    # ── How It Works ───────────────────────────────────────────────────────────
     st.markdown(f"""
-    <div class="section-label">Process</div>
-    <div style="font-size:1.35rem;font-weight:700;color:{CHARCOAL} !important;
-                letter-spacing:-0.02em;margin-bottom:1.25rem">How It Works</div>
+    <div style="border-top:1px solid #EBEBEB;padding-top:2.5rem;margin-bottom:1.75rem">
+        <div style="font-size:0.63rem;font-weight:700;letter-spacing:0.12em;
+                    text-transform:uppercase;color:{GOLD};margin-bottom:8px">Process</div>
+        <div style="font-size:1.4rem;font-weight:700;color:{CHARCOAL};
+                    letter-spacing:-0.02em">How It Works</div>
+    </div>
     """, unsafe_allow_html=True)
 
     w1, w2, w3, w4 = st.columns(4, gap="medium")
     steps = [
-        ("01", "Input Project",
-         "Enter region, costs, units, duration, and market scores."),
-        ("02", "Stochastic Simulation",
-         "Training data simulates hidden shocks — market cycles, cost overruns, delays."),
-        ("03", "ML Inference",
-         "XGBoost & LightGBM predict ROI, risk, TTP, and recommendation."),
-        ("04", "Explained Decision",
-         "SHAP values and rule-based guardrails deliver a transparent recommendation."),
+        ("01", "Input Project",       "Region, costs, units, duration, and market quality scores."),
+        ("02", "Feature Engineering", "13 raw inputs expanded to 26 via financial ratio computation."),
+        ("03", "ML Inference",        "XGBoost & LightGBM produce all 4 targets in parallel."),
+        ("04", "Explained Output",    "SHAP attribution + decision matrix guardrails yield the verdict."),
     ]
     for col, (num, title, desc) in zip([w1, w2, w3, w4], steps):
         col.markdown(f"""
-        <div style="border-top:2px solid {GOLD};padding-top:0.9rem">
-            <div class="step-num">{num}</div>
-            <div class="step-title">{title}</div>
-            <div class="step-body">{desc}</div>
+        <div>
+            <div style="font-size:2.75rem;font-weight:800;color:#EFEFEF;
+                        letter-spacing:-0.05em;line-height:1;margin-bottom:0.4rem">{num}</div>
+            <div style="border-top:2px solid {GOLD};padding-top:0.75rem">
+                <div style="font-size:0.9rem;font-weight:700;color:{CHARCOAL};
+                            letter-spacing:-0.01em;margin-bottom:0.4rem">{title}</div>
+                <div style="font-size:0.78rem;color:{GRAY_MID};line-height:1.65">{desc}</div>
+            </div>
         </div>
         """, unsafe_allow_html=True)
 
-    st.markdown("<div style='margin-top:2.5rem'></div>", unsafe_allow_html=True)
+    st.markdown("<div style='height:2.5rem'></div>", unsafe_allow_html=True)
 
-    # ── Regions covered ───────────────────────────────────────────────────────
+    # ── Technical Specifications ───────────────────────────────────────────────
     st.markdown(f"""
-    <div class="section-label">Coverage</div>
-    <div style="font-size:1.35rem;font-weight:700;color:{CHARCOAL} !important;
-                letter-spacing:-0.02em;margin-bottom:1.25rem">Regions Covered</div>
+    <div style="border-top:1px solid #EBEBEB;padding-top:2.5rem;margin-bottom:1.75rem">
+        <div style="font-size:0.63rem;font-weight:700;letter-spacing:0.12em;
+                    text-transform:uppercase;color:{GOLD};margin-bottom:8px">Architecture</div>
+        <div style="font-size:1.4rem;font-weight:700;color:{CHARCOAL};
+                    letter-spacing:-0.02em">Technical Specifications</div>
+    </div>
     """, unsafe_allow_html=True)
 
-    tier_map  = {1: "Tier 1 — Prime", 2: "Tier 2 — Secondary", 3: "Tier 3 — Emerging"}
-    tier_desc = {
-        "Tier 1 — Prime":     "Highest market depth and liquidity.",
-        "Tier 2 — Secondary": "Strong growth potential with moderate risk.",
-        "Tier 3 — Emerging":  "Developing markets with lower land costs.",
-    }
-    tiers = {"Tier 1 — Prime": [], "Tier 2 — Secondary": [], "Tier 3 — Emerging": []}
-    for rname, rdata in REGIONS.items():
-        key = tier_map.get(rdata.get("market_tier", 3), "Tier 3 — Emerging")
-        tiers[key].append(rname)
-
-    tier_cols = st.columns(3, gap="medium")
-    for col, (tier_name, regions) in zip(tier_cols, tiers.items()):
-        is_prime = "Prime" in tier_name
-        tag_class = "region-tag-gold" if is_prime else "region-tag"
-        tags = "".join(f'<span class="{tag_class}">{r}</span>' for r in regions)
-        col.markdown(f"""
-        <div style="border-top:1px solid #E0E0E0;padding-top:0.9rem">
-            <div style="font-size:0.7rem;font-weight:600;letter-spacing:0.1em;
-                        text-transform:uppercase;color:{''+GOLD if is_prime else GRAY_MID};
-                        margin-bottom:4px">{tier_name}</div>
-            <div style="font-size:0.78rem;color:{GRAY_MID};margin-bottom:10px">
-                {tier_desc[tier_name]}</div>
-            <div>{tags}</div>
-        </div>
-        """, unsafe_allow_html=True)
-
-    st.markdown("<div style='margin-top:2.5rem'></div>", unsafe_allow_html=True)
-
-    # ── Model performance ─────────────────────────────────────────────────────
-    st.markdown(f"""
-    <div class="section-label">Evaluation</div>
-    <div style="font-size:1.35rem;font-weight:700;color:{CHARCOAL} !important;
-                letter-spacing:-0.02em;margin-bottom:1.25rem">Model Performance</div>
-    """, unsafe_allow_html=True)
-
-    s1, s2, s3, s4 = st.columns(4, gap="medium")
-    perf = [
-        ("0.998", "ROI R²",        "XGBoost · Regressor"),
-        ("0.957", "Risk F1-macro", "LightGBM · Classifier"),
-        ("0.982", "TTP R²",        "XGBoost · Regressor"),
-        ("0.979", "Rec. Accuracy", "LightGBM · Classifier"),
+    tc1, tc2, tc3 = st.columns(3, gap="medium")
+    specs = [
+        ("Data Engine", [
+            ("8,000 samples",  "Stochastic lifecycle simulation"),
+            ("6 hidden vars",  "Cycles, overruns, delays, competition, sentiment, rates"),
+            ("26 features",    "13 raw + 13 engineered financial ratios"),
+        ]),
+        ("ML Models", [
+            ("XGBoost 2.0+",  "ROI regression — R² = 0.998, MAE = 1.27%"),
+            ("LightGBM 4.3+", "Risk & Recommendation — F1 = 0.957"),
+            ("SHAP",          "TreeExplainer for per-prediction attribution"),
+        ]),
+        ("Coverage", [
+            ("8 regions",  "Casa · Rabat · Marrakech · Tangier · Agadir · Fes · Meknes · Oujda"),
+            ("3 types",    "Social housing · Mid-range · Premium"),
+            ("<2 seconds", "End-to-end prediction latency"),
+        ]),
     ]
-    for col, (val, label, sub) in zip([s1, s2, s3, s4], perf):
+    for col, (heading, items) in zip([tc1, tc2, tc3], specs):
+        rows_html = "".join([
+            f'<div style="display:flex;gap:0.75rem;padding:0.65rem 0;border-bottom:1px solid #F2F2F2">'
+            f'<div style="font-size:0.78rem;font-weight:700;color:{CHARCOAL};'
+            f'min-width:88px;flex-shrink:0">{k}</div>'
+            f'<div style="font-size:0.76rem;color:{GRAY_MID};line-height:1.5">{v}</div>'
+            f'</div>'
+            for k, v in items
+        ])
         col.markdown(f"""
-        <div class="stat-block">
-            <div class="stat-num">{val}</div>
-            <div class="stat-label">{label}</div>
-            <div class="stat-sub">{sub}</div>
+        <div style="border:1px solid #E8E8E8;border-radius:4px;overflow:hidden">
+            <div style="background:{CHARCOAL};padding:0.8rem 1rem">
+                <div style="font-size:0.72rem;font-weight:700;letter-spacing:0.07em;
+                            text-transform:uppercase;color:#FFFFFF">{heading}</div>
+            </div>
+            <div style="padding:0.25rem 1rem 0.5rem">{rows_html}</div>
         </div>
         """, unsafe_allow_html=True)
 
-    st.markdown("<div style='margin-top:2.5rem'></div>", unsafe_allow_html=True)
+    st.markdown("<div style='height:2.5rem'></div>", unsafe_allow_html=True)
 
-    # ── 3-Year Development & Business Timeline ────────────────────────────────
+    # ── Model Performance ──────────────────────────────────────────────────────
     st.markdown(f"""
-    <div class="section-label">Roadmap</div>
-    <div style="font-size:1.35rem;font-weight:700;color:{CHARCOAL} !important;
-                letter-spacing:-0.02em;margin-bottom:0.4rem">
-        3-Year Roadmap &amp; Projected Business Impact
-    </div>
-    <div style="font-size:0.875rem;color:{GRAY_MID} !important;margin-bottom:2rem">
-        Planned AI agent rollout and expected impact on Addoha Group financials (2026 – 2028)
+    <div style="border-top:1px solid #EBEBEB;padding-top:2.5rem;margin-bottom:1.75rem">
+        <div style="font-size:0.63rem;font-weight:700;letter-spacing:0.12em;
+                    text-transform:uppercase;color:{GOLD};margin-bottom:8px">Evaluation</div>
+        <div style="font-size:1.4rem;font-weight:700;color:{CHARCOAL};
+                    letter-spacing:-0.02em">Model Performance</div>
     </div>
     """, unsafe_allow_html=True)
 
-    # Row 1 — year headers
-    y0, y1, y2, y3 = st.columns([1, 3, 3, 3], gap="small")
-    y0.markdown("")
-    for col, (year, tag) in zip([y1, y2, y3],
-                                [("2026", "NOW"), ("2027", "YEAR 2"), ("2028", "YEAR 3")]):
-        is_now = tag == "NOW"
-        badge = (f"&nbsp;<span style='background:{GOLD};color:{CHARCOAL};"
-                 f"font-size:0.6rem;font-weight:700;padding:1px 6px;"
-                 f"border-radius:2px;vertical-align:middle'>{tag}</span>")
+    p1, p2, p3, p4 = st.columns(4, gap="medium")
+    perf_cards = [
+        ("0.998", "ROI R²",        "XGBoost",  "Regressor"),
+        ("0.957", "Risk F1-macro", "LightGBM", "Classifier"),
+        ("0.982", "TTP R²",        "XGBoost",  "Regressor"),
+        ("97.9%", "Rec. Accuracy", "LightGBM", "Classifier"),
+    ]
+    for col, (val, label, model, mtype) in zip([p1, p2, p3, p4], perf_cards):
+        col.markdown(f"""
+        <div style="background:{CHARCOAL};border-radius:4px;padding:1.5rem 1.25rem;
+                    position:relative;overflow:hidden">
+            <div style="position:absolute;top:0;left:0;right:0;height:3px;
+                        background:{GOLD}"></div>
+            <div style="font-size:2.2rem;font-weight:800;color:#FFFFFF;
+                        letter-spacing:-0.04em;line-height:1;margin-bottom:0.5rem">{val}</div>
+            <div style="font-size:0.82rem;font-weight:600;color:#CCCCCC;
+                        margin-bottom:0.75rem">{label}</div>
+            <div style="display:flex;gap:6px;align-items:center">
+                <span style="font-size:0.65rem;font-weight:700;letter-spacing:0.06em;
+                             text-transform:uppercase;color:#888">{model}</span>
+                <span style="width:3px;height:3px;background:#444;
+                             border-radius:50%;display:inline-block"></span>
+                <span style="font-size:0.65rem;color:#666">{mtype}</span>
+            </div>
+        </div>
+        """, unsafe_allow_html=True)
+
+    st.markdown("<div style='height:2.5rem'></div>", unsafe_allow_html=True)
+
+    # ── Regions Covered ────────────────────────────────────────────────────────
+    st.markdown(f"""
+    <div style="border-top:1px solid #EBEBEB;padding-top:2.5rem;margin-bottom:1.75rem">
+        <div style="font-size:0.63rem;font-weight:700;letter-spacing:0.12em;
+                    text-transform:uppercase;color:{GOLD};margin-bottom:8px">Coverage</div>
+        <div style="font-size:1.4rem;font-weight:700;color:{CHARCOAL};
+                    letter-spacing:-0.02em">8 Moroccan Regions</div>
+    </div>
+    """, unsafe_allow_html=True)
+
+    tier_meta = {
+        3: ("TIER 1 — PRIME",      GOLD,     "Highest market depth and liquidity"),
+        2: ("TIER 2 — SECONDARY",  GRAY_MID, "Strong growth potential, moderate risk"),
+        1: ("TIER 3 — EMERGING",   "#BBBBBB","Developing markets with lower land costs"),
+    }
+    tiers: dict = {3: [], 2: [], 1: []}
+    for rname, rdata in REGIONS.items():
+        tiers[rdata.get("market_tier", 1)].append(rname)
+
+    r_cols = st.columns(3, gap="medium")
+    for col, tier_num in zip(r_cols, [3, 2, 1]):
+        tier_label, tier_color, tier_desc = tier_meta[tier_num]
+        chip_border = GOLD if tier_num == 3 else "#D8D8D8"
+        chip_color  = CHARCOAL if tier_num == 3 else GRAY_DARK
+        chips = "".join([
+            f'<span style="display:inline-block;border:1px solid {chip_border};'
+            f'color:{chip_color};font-size:0.78rem;font-weight:500;'
+            f'padding:4px 12px;border-radius:2px;margin:3px 3px 3px 0;'
+            f'letter-spacing:0.01em">{r}</span>'
+            for r in tiers[tier_num]
+        ])
+        col.markdown(f"""
+        <div style="padding:1.25rem;border:1px solid #EBEBEB;border-radius:4px">
+            <div style="font-size:0.62rem;font-weight:700;letter-spacing:0.1em;
+                        text-transform:uppercase;color:{tier_color};
+                        margin-bottom:4px">{tier_label}</div>
+            <div style="font-size:0.75rem;color:{GRAY_MID};margin-bottom:12px">{tier_desc}</div>
+            <div>{chips}</div>
+        </div>
+        """, unsafe_allow_html=True)
+
+    st.markdown("<div style='height:2.5rem'></div>", unsafe_allow_html=True)
+
+    # ── 3-Year Roadmap ─────────────────────────────────────────────────────────
+    st.markdown(f"""
+    <div style="border-top:1px solid #EBEBEB;padding-top:2.5rem">
+        <div style="font-size:0.63rem;font-weight:700;letter-spacing:0.12em;
+                    text-transform:uppercase;color:{GOLD};margin-bottom:8px">Roadmap</div>
+        <div style="font-size:1.4rem;font-weight:700;color:{CHARCOAL};
+                    letter-spacing:-0.02em;margin-bottom:0.4rem">
+            3-Year Business Impact
+        </div>
+        <div style="font-size:0.85rem;color:{GRAY_MID};margin-bottom:2rem">
+            AI rollout and projected financial impact for Addoha Group (2026&nbsp;–&nbsp;2028)
+        </div>
+    </div>
+    """, unsafe_allow_html=True)
+
+    yh0, yh1, yh2, yh3 = st.columns([1.2, 3, 3, 3], gap="small")
+    yh0.markdown("")
+    for col, (year, tag, is_now) in zip(
+        [yh1, yh2, yh3],
+        [("2026", "NOW", True), ("2027", "YEAR 2", False), ("2028", "YEAR 3", False)],
+    ):
+        badge = (
+            f"&nbsp;<span style='background:{GOLD};color:{CHARCOAL};font-size:0.58rem;"
+            f"font-weight:700;padding:2px 7px;border-radius:2px'>{tag}</span>"
+            if is_now else ""
+        )
         col.markdown(f"""
         <div style="border-bottom:2px solid {''+GOLD if is_now else '#DCDCDC'};
-                    padding-bottom:6px;font-size:0.7rem;font-weight:700;
+                    padding-bottom:8px;font-size:0.68rem;font-weight:700;
                     letter-spacing:0.1em;text-transform:uppercase;
-                    color:{''+GOLD if is_now else GRAY_MID} !important">
-            {year}{badge if is_now else ''}
+                    color:{''+GOLD if is_now else GRAY_MID}">
+            {year}{badge}
         </div>
         """, unsafe_allow_html=True)
 
-    st.markdown("<div style='margin-bottom:0.25rem'></div>", unsafe_allow_html=True)
-
-    # Timeline rows
     timeline_rows = [
-        # (row label, [col1, col2, col3], is_highlight)
         ("AI Phase", [
             ("Model Ready",
-             "8,000-sample stochastic generator built. XGBoost &amp; LightGBM "
-             "trained (R²=0.998 ROI, F1=0.957 Risk). Dashboard prototype complete."),
-            ("Pilot &amp; Validation",
-             "Deploy to Casablanca &amp; Rabat investment committees. "
-             "Retrain on real project outcomes. Integrate batch analysis into workflow."),
+             "8,000-sample stochastic generator. XGBoost & LightGBM trained "
+             "(R²=0.998 ROI, F1=0.957 Risk). Dashboard prototype complete."),
+            ("Pilot & Validation",
+             "Deploy to Casablanca & Rabat committees. Retrain on real outcomes. "
+             "Batch analysis integration into workflow."),
             ("Full Integration",
-             "ERP-connected automated pre-screening on every new land acquisition. "
-             "Continuous retraining loop. Sensitivity alerts on market shifts."),
+             "ERP-connected automated pre-screening on every land acquisition. "
+             "Continuous retraining loop."),
         ], False),
         ("Planned Capex", [
-            ("2.1 B MAD",
-             "Current allocation — manual due diligence. "
-             "Social: 55%, mid-range: 35%, premium: 10%."),
-            ("2.3 B MAD",
-             "AI screening expected to redirect ~120 M MAD from Reject-flagged "
-             "sites to higher-yield Pursue-rated projects."),
-            ("2.5 B MAD",
-             "Projected capital efficiency gain of ~5% vs. 2026 "
-             "through AI-optimised regional allocation mix."),
+            ("2.1 B MAD", "Manual due diligence. Social: 55% · Mid-range: 35% · Premium: 10%."),
+            ("2.3 B MAD", "AI expected to redirect ~120 M MAD from Reject to Pursue-rated projects."),
+            ("2.5 B MAD", "~5% capital efficiency gain through AI-optimised regional allocation."),
         ], True),
         ("Target Revenue", [
-            ("3.4 B MAD",
-             "Baseline — mid-range &amp; social housing pipeline across "
-             "Casablanca, Rabat, Tangier."),
-            ("3.7 B MAD",
-             "Premium segment expected to grow 8%. Marrakech &amp; Agadir "
-             "coastal projects projected at 420 M MAD."),
-            ("4.1 B MAD",
-             "AI-screened pipeline expected to improve project selection. "
-             "Gradual recovery in market conditions."),
+            ("3.4 B MAD", "Baseline pipeline — Casablanca, Rabat, Tangier."),
+            ("3.7 B MAD", "Premium +8%. Marrakech & Agadir coastal at 420 M MAD."),
+            ("4.1 B MAD", "AI-screened pipeline with improved project selection."),
         ], False),
         ("Target Units", [
-            ("6,200 units",
-             "Social: 3,800 · Mid-range: 2,000 · Premium: 400."),
-            ("6,800 units",
-             "Social: 4,100 · Mid-range: 2,200 · Premium: 500."),
-            ("7,500 units",
-             "Social: 4,400 · Mid-range: 2,500 · Premium: 600."),
+            ("6,200", "Social: 3,800 · Mid-range: 2,000 · Premium: 400"),
+            ("6,800", "Social: 4,100 · Mid-range: 2,200 · Premium: 500"),
+            ("7,500", "Social: 4,400 · Mid-range: 2,500 · Premium: 600"),
         ], False),
-        ("Expected Margin", [
-            ("5.4 %",
-             "Current baseline — manual project screening process."),
-            ("6.1 %",
-             "AI screening on 100% of pipeline expected to reduce "
-             "exposure to high-risk projects by ~10%."),
-            ("7.0 %",
-             "Projected +1.6 pp margin improvement vs. 2026 through "
-             "capital redeployment from Reject to Pursue-rated sites."),
+        ("Net Margin", [
+            ("5.4%", "Baseline — manual screening process."),
+            ("6.1%", "AI reduces exposure to high-risk projects by ~10%."),
+            ("7.0%", "+1.6 pp vs 2026 through capital redeployment to Pursue-rated sites."),
         ], True),
-        ("AI Coverage", [
-            ("Model Delivered",
-             "Dashboard ready for committee evaluation. "
-             "No live deployment yet — validation phase begins."),
-            ("All 8 Regions",
-             "Target: onboard all regional committees. "
-             "150+ projects evaluated per year. &lt;2 sec per prediction."),
-            ("Autonomous",
-             "Goal: automated pre-screening on every land acquisition. "
-             "Committee reviews only borderline Adjust cases."),
-        ], False),
     ]
 
+    st.markdown("<div style='height:0.4rem'></div>", unsafe_allow_html=True)
     for row_label, cells, highlight in timeline_rows:
-        bg = f"background:{GOLD_PALE};" if highlight else ""
-        r0, r1, r2, r3 = st.columns([1, 3, 3, 3], gap="small")
+        bg = f"background:{GOLD_PALE};" if highlight else "background:#FFFFFF;"
+        r0, r1, r2, r3 = st.columns([1.2, 3, 3, 3], gap="small")
         r0.markdown(f"""
-        <div style="font-size:0.7rem;font-weight:600;letter-spacing:0.06em;
-                    text-transform:uppercase;color:{GRAY_MID} !important;
-                    padding-top:1rem;line-height:1.3">{row_label}</div>
+        <div style="font-size:0.63rem;font-weight:700;letter-spacing:0.08em;
+                    text-transform:uppercase;color:{GRAY_MID};
+                    padding-top:1.1rem;line-height:1.4">{row_label}</div>
         """, unsafe_allow_html=True)
         for col, (title, desc) in zip([r1, r2, r3], cells):
             col.markdown(f"""
-            <div style="{bg}border-top:1px solid #E8E8E8;padding:0.75rem 0.75rem 0.75rem 0;
-                         margin-top:0.25rem">
-                <div style="font-size:0.875rem;font-weight:600;color:{CHARCOAL} !important;
-                            margin-bottom:4px">{title}</div>
-                <div style="font-size:0.78rem;color:{GRAY_MID} !important;line-height:1.5">{desc}</div>
+            <div style="{bg}border-top:1px solid #E8E8E8;
+                         padding:0.8rem 0.9rem 0.8rem 0.75rem;margin-top:0.2rem">
+                <div style="font-size:0.9rem;font-weight:700;color:{CHARCOAL};
+                            margin-bottom:3px">{title}</div>
+                <div style="font-size:0.75rem;color:{GRAY_MID};line-height:1.55">{desc}</div>
             </div>
             """, unsafe_allow_html=True)
 
-    # ── CTA ───────────────────────────────────────────────────────────────────
+    # ── CTA Strip ──────────────────────────────────────────────────────────────
+    cta_items_html = ""
+    for v, lbl in [("<2s", "Prediction"), ("4", "ML Outputs"), ("100%", "Explainable")]:
+        cta_items_html += (
+            f'<div style="text-align:center">'
+            f'<div style="font-size:1.25rem;font-weight:800;color:{GOLD};'
+            f'letter-spacing:-0.02em">{v}</div>'
+            f'<div style="font-size:0.62rem;color:#666;text-transform:uppercase;'
+            f'letter-spacing:0.08em;margin-top:2px">{lbl}</div>'
+            f'</div>'
+        )
+
     st.markdown(f"""
-    <div class="cta-strip">
-        <span style="font-size:0.95rem;font-weight:600;color:{CHARCOAL} !important">
-            Ready to analyse an investment?
-        </span>
-        <span style="font-size:0.875rem;color:{GRAY_MID} !important;margin-left:12px">
-            Select <strong>Predict</strong> in the sidebar to get started.
-        </span>
+    <div style="background:#141414;margin-top:3rem;padding:2.25rem 3rem;
+                border-top:3px solid {GOLD};
+                display:flex;align-items:center;
+                justify-content:space-between;flex-wrap:wrap;gap:1.5rem">
+        <div>
+            <div style="font-size:1.25rem;font-weight:700;color:#FFFFFF;
+                        letter-spacing:-0.02em;margin-bottom:5px">
+                Ready to analyse an investment?
+            </div>
+            <div style="font-size:0.875rem;color:#666;font-weight:300">
+                Select <span style="color:{GOLD};font-weight:600">Predict</span>
+                in the sidebar to run a full ML analysis on any project.
+            </div>
+        </div>
+        <div style="display:flex;gap:2rem">{cta_items_html}</div>
     </div>
     """, unsafe_allow_html=True)
 
