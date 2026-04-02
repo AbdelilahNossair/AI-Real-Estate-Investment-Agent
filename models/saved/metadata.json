@@ -1,0 +1,143 @@
+{
+  "training_date": "2026-04-01T09:32:33.645516",
+  "n_train": 6400,
+  "n_test": 1600,
+  "n_features": 26,
+  "feature_names": [
+    "land_price_per_m2",
+    "construction_cost_per_m2",
+    "expected_selling_price_per_m2",
+    "num_units",
+    "total_area_m2",
+    "demographic_score",
+    "infrastructure_score",
+    "market_demand_score",
+    "sales_velocity_score",
+    "financing_rate",
+    "project_duration_months",
+    "region_encoded",
+    "project_type_encoded",
+    "gross_margin_ratio",
+    "price_to_cost_ratio",
+    "land_to_construction_ratio",
+    "total_project_cost",
+    "financing_burden",
+    "total_investment",
+    "break_even_price",
+    "safety_margin",
+    "safety_margin_pct",
+    "projected_roi_pct",
+    "demand_infra_composite",
+    "cost_per_unit",
+    "avg_unit_size"
+  ],
+  "metrics": {
+    "roi": {
+      "r2": 0.5176,
+      "mae": 19.196,
+      "rmse": 24.356,
+      "best_params": {
+        "subsample": 0.8,
+        "n_estimators": 200,
+        "max_depth": 4,
+        "learning_rate": 0.05,
+        "colsample_bytree": 0.8
+      }
+    },
+    "risk": {
+      "f1_macro": 0.7554,
+      "accuracy": 0.8044,
+      "report": {
+        "Low": {
+          "precision": 0.7205387205387206,
+          "recall": 0.6772151898734177,
+          "f1-score": 0.6982055464926591,
+          "support": 316.0
+        },
+        "Medium": {
+          "precision": 0.8391544117647058,
+          "recall": 0.8686964795432921,
+          "f1-score": 0.8536699392239364,
+          "support": 1051.0
+        },
+        "High": {
+          "precision": 0.7441860465116279,
+          "recall": 0.6866952789699571,
+          "f1-score": 0.7142857142857143,
+          "support": 233.0
+        },
+        "accuracy": 0.804375,
+        "macro avg": {
+          "precision": 0.7679597262716849,
+          "recall": 0.744202316128889,
+          "f1-score": 0.7553870666674366,
+          "support": 1600.0
+        },
+        "weighted avg": {
+          "precision": 0.8018980445575943,
+          "recall": 0.804375,
+          "f1-score": 0.8026678939028806,
+          "support": 1600.0
+        }
+      }
+    },
+    "ttp": {
+      "mae": 3.43,
+      "r2": 0.8601
+    },
+    "recommendation": {
+      "f1_macro": 0.492,
+      "accuracy": 0.6831,
+      "report": {
+        "Pursue": {
+          "precision": 0.5723684210526315,
+          "recall": 0.5878378378378378,
+          "f1-score": 0.58,
+          "support": 444.0
+        },
+        "Adjust": {
+          "precision": 0.2857142857142857,
+          "recall": 0.0594059405940594,
+          "f1-score": 0.09836065573770492,
+          "support": 202.0
+        },
+        "Reject": {
+          "precision": 0.7441016333938294,
+          "recall": 0.859538784067086,
+          "f1-score": 0.7976653696498055,
+          "support": 954.0
+        },
+        "accuracy": 0.683125,
+        "macro avg": {
+          "precision": 0.5340614467202488,
+          "recall": 0.5022608541663277,
+          "f1-score": 0.4920086751291701,
+          "support": 1600.0
+        },
+        "weighted avg": {
+          "precision": 0.6385742643246046,
+          "recall": 0.683125,
+          "f1-score": 0.6489760094405819,
+          "support": 1600.0
+        }
+      }
+    }
+  },
+  "class_distribution": {
+    "recommendation": {
+      "Reject": 4769,
+      "Pursue": 2222,
+      "Adjust": 1009
+    },
+    "risk_level": {
+      "Medium": 5187,
+      "Low": 1615,
+      "High": 1198
+    }
+  },
+  "data_stats": {
+    "actual_roi_mean": -2.6,
+    "actual_roi_std": 34.3,
+    "projected_roi_mean": 8.2
+  }
+}
