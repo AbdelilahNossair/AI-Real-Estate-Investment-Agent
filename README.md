@@ -11,6 +11,7 @@ The system predicts **ROI**, **risk level**, **time to profitability**, and an i
 - [Key Features](#key-features)
 - [Technology Stack](#technology-stack)
 - [Project Structure](#project-structure)
+- [Documentation](#documentation)
 - [Installation](#installation)
 - [Quick Start](#quick-start)
 - [Usage](#usage)
@@ -90,6 +91,26 @@ Addoha Capstone/
 ├── requirements.txt                     # Python dependencies
 └── setup.py                             # Package installation
 ```
+
+---
+
+## Documentation
+
+### 📖 [CONTEXT.md](CONTEXT.md)
+Comprehensive project context covering:
+- Business problem and market opportunity
+- Data sources and model architecture
+- Hidden variable descriptions (market cycles, cost overruns, etc.)
+- Regional profiles and parameters
+- Validation methodology
+
+### 💰 [FINANCIAL_ANALYSIS.md](FINANCIAL_ANALYSIS.md)
+Detailed financial analysis including:
+- Project profitability modeling
+- ROI and risk calculations
+- 3-year business impact projections
+- Regional market benchmarks
+- Investment decision criteria
 
 ---
 
