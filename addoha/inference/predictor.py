@@ -135,21 +135,24 @@ class AddohaPredictor:
         # ── SHAP values (per-prediction) ──────────────────────────────────
         # Use XGBoost's native pred_contribs — no shap library version dependency.
         shap_dict = None
+        shap_err  = None
         try:
             import xgboost as xgb
             dm = xgb.DMatrix(X)
             # pred_contribs returns (n_samples, n_features + 1); last col is bias
             contribs = self.roi_model.get_booster().predict(dm, pred_contribs=True)
             sv = contribs[0, :-1]
+            n_feat = min(len(FEATURE_NAMES), len(sv))
             shap_dict = {
                 name: round(float(val), 4)
                 for name, val in sorted(
-                    zip(FEATURE_NAMES, sv),
+                    zip(FEATURE_NAMES[:n_feat], sv[:n_feat]),
                     key=lambda x: -abs(x[1])
                 )
             }
         except Exception as e:
-            logger.warning(f"SHAP computation failed: {e}")
+            shap_err = f"{type(e).__name__}: {e}"
+            logger.warning(f"SHAP computation failed: {shap_err}")
 
         # ── Feature importances (global) ──────────────────────────────────
         feature_importances = {}
@@ -199,6 +202,7 @@ class AddohaPredictor:
             roi_gap                 = round(roi_gap, 1),
             explanation             = explanation,
             shap_values             = shap_dict,
+            shap_error              = shap_err,
             feature_importances     = feature_importances,
             total_investment_mad    = round(total_inv),
             estimated_revenue_mad   = round(revenue),

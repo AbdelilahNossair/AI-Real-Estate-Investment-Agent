@@ -1043,13 +1043,20 @@ def page_predict():
             icon = {"positive": "✅", "neutral": "⚠️", "negative": "❌"}.get(d["impact"], "•")
             st.markdown(f"{icon} **{d['factor']}**: {d['value']} — {d['assessment']}")
 
-    if r.shap_values:
-        with st.expander("SHAP Feature Attributions (this project)", expanded=True):
+    with st.expander("SHAP Feature Attributions (this project)", expanded=True):
+        if r.shap_values:
             fig = _shap_bar(r.shap_values)
             if fig:
                 st.plotly_chart(fig, use_container_width=True)
             for sf in r.explanation.get("shap_top_features", [])[:5]:
                 st.caption(f"• {sf['feature']}: {sf['impact']}")
+        else:
+            st.warning("SHAP attributions unavailable for this prediction.")
+            if getattr(r, "shap_error", None):
+                st.code(r.shap_error, language="text")
+            import xgboost, sys
+            st.caption(f"Diagnostic — xgboost {xgboost.__version__} · "
+                       f"Python {sys.version.split()[0]}")
 
     if r.feature_importances:
         with st.expander("Global Feature Importances"):

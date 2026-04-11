@@ -55,6 +55,7 @@ class PredictionOutput(BaseModel):
     # Explanation
     explanation:            dict
     shap_values:            Optional[dict] = None
+    shap_error:             Optional[str]  = None
     feature_importances:    dict
     # Financial summary
     total_investment_mad:   float
