@@ -1044,16 +1044,39 @@ def page_predict():
             st.markdown(f"{icon} **{d['factor']}**: {d['value']} — {d['assessment']}")
 
     with st.expander("SHAP Feature Attributions (this project)", expanded=True):
-        if r.shap_values:
-            fig = _shap_bar(r.shap_values)
+        # Compute SHAP inline here so no stale cached predictor can hide errors.
+        inline_shap = None
+        inline_err  = None
+        try:
+            import xgboost as xgb
+            from addoha.config import FEATURE_NAMES
+            X_inline = predictor.preprocessor.transform(data)
+            booster  = predictor.roi_model.get_booster()
+            contribs = booster.predict(xgb.DMatrix(X_inline), pred_contribs=True)
+            sv = contribs[0, :-1]
+            n_feat = min(len(FEATURE_NAMES), len(sv))
+            inline_shap = {
+                name: round(float(val), 4)
+                for name, val in sorted(
+                    zip(FEATURE_NAMES[:n_feat], sv[:n_feat]),
+                    key=lambda x: -abs(x[1])
+                )
+            }
+        except Exception as e:
+            import traceback
+            inline_err = f"{type(e).__name__}: {e}\n{traceback.format_exc()}"
+
+        shap_to_show = inline_shap or r.shap_values
+        if shap_to_show:
+            fig = _shap_bar(shap_to_show)
             if fig:
                 st.plotly_chart(fig, use_container_width=True)
             for sf in r.explanation.get("shap_top_features", [])[:5]:
                 st.caption(f"• {sf['feature']}: {sf['impact']}")
         else:
-            st.warning("SHAP attributions unavailable for this prediction.")
-            if getattr(r, "shap_error", None):
-                st.code(r.shap_error, language="text")
+            st.error("SHAP attributions failed.")
+            err_msg = inline_err or getattr(r, "shap_error", None) or "no error captured"
+            st.code(err_msg, language="text")
             import xgboost, sys
             st.caption(f"Diagnostic — xgboost {xgboost.__version__} · "
                        f"Python {sys.version.split()[0]}")
