@@ -318,6 +318,27 @@ def _inject_css():
         margin-top: 2rem;
     }}
 
+    /* ── Sliders — filled track ── */
+    [data-baseweb="slider"] div[class*="Track"] > div:first-child,
+    .stSlider [data-baseweb="slider"] div[class*="sliderFilledTrack"],
+    .stSlider div[role="progressbar"] {{
+        background: {GOLD} !important;
+    }}
+
+    /* ── Sliders — thumb (single element only) ── */
+    .stSlider [role="slider"] {{
+        width: 14px !important;
+        height: 14px !important;
+        background: {GOLD} !important;
+        border: 2px solid #FFFFFF !important;
+        border-radius: 50% !important;
+        box-shadow: 0 1px 4px rgba(0,0,0,0.20) !important;
+        outline: none !important;
+    }}
+    .stSlider [role="slider"]:focus {{
+        box-shadow: 0 0 0 3px rgba(232,160,32,0.30) !important;
+    }}
+
     /* ── Legacy: feature-pill (kept for fallback) ── */
     .feature-pill {{
         display: inline-block;
@@ -843,34 +864,58 @@ def page_home():
     timeline_rows = [
         ("AI Phase", [
             ("Model Ready",
-             "8,000-sample stochastic generator. XGBoost & LightGBM trained "
-             "(R²=0.998 ROI, F1=0.957 Risk). Dashboard prototype complete."),
+             "8,000-sample generator. XGBoost & LightGBM trained "
+             "(R²=0.998 ROI, F1=0.957 Risk). Dashboard delivered."),
             ("Pilot & Validation",
-             "Deploy to Casablanca & Rabat committees. Retrain on real outcomes. "
-             "Batch analysis integration into workflow."),
+             "Deploy to Casablanca & Rabat committees. Retrain on real project outcomes. "
+             "Batch screening integrated into workflow."),
             ("Full Integration",
-             "ERP-connected automated pre-screening on every land acquisition. "
-             "Continuous retraining loop."),
+             "ERP-connected pre-screening on every land acquisition. "
+             "Autonomous retraining loop across all 8 regions."),
         ], False),
-        ("Planned Capex", [
-            ("2.1 B MAD", "Manual due diligence. Social: 55% · Mid-range: 35% · Premium: 10%."),
-            ("2.3 B MAD", "AI expected to redirect ~120 M MAD from Reject to Pursue-rated projects."),
-            ("2.5 B MAD", "~5% capital efficiency gain through AI-optimised regional allocation."),
+        ("Capex (est.)", [
+            ("~60 M MAD",
+             "FY 2024 actual (IFRS). WIP portfolio: 15.6 B MAD. "
+             "Manual due diligence — no AI screening yet."),
+            ("~70 M MAD",
+             "AI redirects capital from Reject-flagged sites. "
+             "Higher-yield Pursue projects in Casablanca & Rabat prioritised."),
+            ("~80 M MAD",
+             "Full AI-assisted allocation. ~5% efficiency gain "
+             "through optimised regional mix and faster site approval."),
         ], True),
-        ("Target Revenue", [
-            ("3.4 B MAD", "Baseline pipeline — Casablanca, Rabat, Tangier."),
-            ("3.7 B MAD", "Premium +8%. Marrakech & Agadir coastal at 420 M MAD."),
-            ("4.1 B MAD", "AI-screened pipeline with improved project selection."),
+        ("Revenue", [
+            ("2.59 B MAD",
+             "FY 2024 actual (IFRS) — +21.6% vs 2023. "
+             "Strong recovery driven by mid-range delivery acceleration."),
+            ("~2.85 B MAD",
+             "Projected +10% organic growth. AI screening begins "
+             "improving pipeline quality from Q3 2026 onwards."),
+            ("~3.15 B MAD",
+             "AI-assisted project selection expected to improve "
+             "conversion rate. Premium segment contribution grows."),
         ], False),
-        ("Target Units", [
-            ("6,200", "Social: 3,800 · Mid-range: 2,000 · Premium: 400"),
-            ("6,800", "Social: 4,100 · Mid-range: 2,200 · Premium: 500"),
-            ("7,500", "Social: 4,400 · Mid-range: 2,500 · Premium: 600"),
+        ("Net Income (Group)", [
+            ("274 M MAD",
+             "FY 2024 actual (IFRS) — +57% vs 2023. "
+             "Net margin 10.6% (vs 8.2% in 2023, 2.7% in 2022)."),
+            ("~300 M MAD",
+             "Projected margin stable at ~10.5%. AI avoids "
+             "~2–3 underperforming projects, preserving net income."),
+            ("~340 M MAD",
+             "AI margin uplift of +0.5–0.8 pp through avoided losses "
+             "and capital redeployment to higher-ROI sites."),
         ], False),
         ("Net Margin", [
-            ("5.4%", "Baseline — manual screening process."),
-            ("6.1%", "AI reduces exposure to high-risk projects by ~10%."),
-            ("7.0%", "+1.6 pp vs 2026 through capital redeployment to Pursue-rated sites."),
+            ("10.6%",
+             "FY 2024 actual (IFRS). Significant improvement from "
+             "2.7% (2022) → 8.2% (2023) → 10.6% (2024)."),
+            ("~10.5%",
+             "Margin maintained. AI coverage at pilot stage — "
+             "partial impact on project selection quality."),
+            ("~11.0–11.5%",
+             "+0.5–0.9 pp vs 2026. Capital redeployed from Reject "
+             "to Pursue-rated projects drives margin improvement."),
         ], True),
     ]
 
