@@ -147,7 +147,6 @@ Thumbs.db
 
 # Large model and data files (version control via DVC recommended)
 models/saved/*.pkl
-models/saved/*.joblib
 models/saved/*.h5
 models/saved/*.onnx
 data/raw/
