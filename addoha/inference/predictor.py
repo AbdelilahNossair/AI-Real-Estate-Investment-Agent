@@ -63,7 +63,6 @@ class AddohaPredictor:
         self.risk_model           = None
         self.ttp_model            = None
         self.recommendation_model = None
-        self.shap_explainer       = None
         self.metadata             = {}
 
     def _load(self) -> None:
@@ -76,19 +75,7 @@ class AddohaPredictor:
         self.ttp_model             = joblib.load(md / MODEL_FILES["ttp_model"])
         self.recommendation_model  = joblib.load(md / MODEL_FILES["recommendation_model"])
 
-        # SHAP explainer — build from the roi_model directly so it is always
-        # compatible with the installed shap/numpy versions on the host.
-        try:
-            import shap
-            self.shap_explainer = shap.TreeExplainer(self.roi_model)
-        except Exception:
-            # Fall back to the saved explainer if shap is unavailable
-            shap_path = md / MODEL_FILES["shap_explainer"]
-            if shap_path.exists():
-                try:
-                    self.shap_explainer = joblib.load(shap_path)
-                except Exception:
-                    self.shap_explainer = None
+        # No explainer object needed — SHAP is computed natively per prediction.
 
         meta_path = md / MODEL_FILES["metadata"]
         if meta_path.exists():
@@ -146,25 +133,23 @@ class AddohaPredictor:
         roi_gap = predicted_roi - projected_roi
 
         # ── SHAP values (per-prediction) ──────────────────────────────────
+        # Use XGBoost's native pred_contribs — no shap library version dependency.
         shap_dict = None
-        if self.shap_explainer is not None:
-            try:
-                sv_raw = self.shap_explainer.shap_values(X)
-                # TreeExplainer on a regressor returns shape (n_samples, n_features)
-                # On a classifier it may return a list of arrays — take the first.
-                if isinstance(sv_raw, list):
-                    sv = sv_raw[0][0]
-                else:
-                    sv = sv_raw[0]
-                shap_dict = {
-                    name: round(float(val), 4)
-                    for name, val in sorted(
-                        zip(FEATURE_NAMES, sv),
-                        key=lambda x: -abs(x[1])
-                    )
-                }
-            except Exception as e:
-                logger.warning(f"SHAP computation failed: {e}")
+        try:
+            import xgboost as xgb
+            dm = xgb.DMatrix(X)
+            # pred_contribs returns (n_samples, n_features + 1); last col is bias
+            contribs = self.roi_model.get_booster().predict(dm, pred_contribs=True)
+            sv = contribs[0, :-1]
+            shap_dict = {
+                name: round(float(val), 4)
+                for name, val in sorted(
+                    zip(FEATURE_NAMES, sv),
+                    key=lambda x: -abs(x[1])
+                )
+            }
+        except Exception as e:
+            logger.warning(f"SHAP computation failed: {e}")
 
         # ── Feature importances (global) ──────────────────────────────────
         feature_importances = {}
