@@ -12,6 +12,9 @@ The system predicts **ROI**, **risk level**, **time to profitability**, and an i
 - [Technology Stack](#technology-stack)
 - [Project Structure](#project-structure)
 - [Documentation](#documentation)
+  - [CONTEXT.md](#-contextmd)
+  - [FINANCIAL_ANALYSIS.md](#-financial_analysismd)
+  - [FEATURE_ENGINEERING_AND_SHAP.md](#-feature_engineering_and_shapmd)
 - [Installation](#installation)
 - [Quick Start](#quick-start)
 - [Usage](#usage)
@@ -111,6 +114,15 @@ Detailed financial analysis including:
 - 3-year business impact projections
 - Regional market benchmarks
 - Investment decision criteria
+
+### 🔬 [FEATURE_ENGINEERING_AND_SHAP.md](FEATURE_ENGINEERING_AND_SHAP.md)
+Technical reference for the ML pipeline covering:
+- All 13 raw input features with units and descriptions
+- All 13 engineered features with exact formulas and the reasoning behind each
+- How to read the SHAP bar chart (bar colour, length, direction)
+- SHAP values explained in plain language with a worked example
+- SHAP vs Global Feature Importance — when to use each
+- Practical guidance for using SHAP values in investment committee presentations
 
 ---
 
