@@ -29,7 +29,7 @@ st.set_page_config(
     page_title="Addoha AI Investment Agent",
     page_icon="🌅",
     layout="wide",
-    initial_sidebar_state="expanded",
+    initial_sidebar_state="auto",
 )
 
 # ─────────────────────────────────────────────────────────────────────────────
@@ -350,6 +350,148 @@ def _inject_css():
         color: {CHARCOAL};
         margin: 3px 2px;
     }}
+
+    /* ── Responsive / Mobile ── */
+    @media (max-width: 768px) {{
+        /* Reduce main content padding */
+        .main .block-container {{
+            padding-left: 0.75rem !important;
+            padding-right: 0.75rem !important;
+            padding-top: 1rem !important;
+            max-width: 100% !important;
+        }}
+
+        /* Sidebar auto-hide on mobile */
+        [data-testid="stSidebar"] {{
+            min-width: 0 !important;
+        }}
+
+        /* Stack all Streamlit columns on mobile */
+        [data-testid="stHorizontalBlock"] {{
+            flex-wrap: wrap !important;
+        }}
+        [data-testid="stHorizontalBlock"] > [data-testid="column"] {{
+            min-width: 100% !important;
+            flex: 1 1 100% !important;
+        }}
+
+        /* Hero section adjustments */
+        .hero-outer {{
+            padding: 2.5rem 1.25rem 2rem !important;
+        }}
+        .hero-title {{
+            font-size: clamp(1.9rem, 8vw, 3.75rem) !important;
+            letter-spacing: -0.03em !important;
+        }}
+        .hero-subtitle {{
+            font-size: 0.875rem !important;
+        }}
+
+        /* Hero stats row — wrap into 2×2 grid on phones */
+        .hero-stats-row {{
+            width: 100% !important;
+            flex-wrap: wrap !important;
+        }}
+        .hero-stat-cell {{
+            flex: 1 1 calc(50% - 1px) !important;
+            padding: 0.85rem 1rem !important;
+            border-right: none !important;
+        }}
+
+        /* CTA strip */
+        .cta-strip-inner {{
+            flex-direction: column !important;
+            align-items: flex-start !important;
+            gap: 1.25rem !important;
+        }}
+        .cta-strip-kpis {{
+            width: 100% !important;
+            justify-content: flex-start !important;
+            gap: 1.5rem !important;
+        }}
+
+        /* Company facts grid — 1 column */
+        .company-facts-grid {{
+            grid-template-columns: 1fr 1fr !important;
+        }}
+
+        /* Section headings */
+        h1 {{
+            font-size: 1.35rem !important;
+        }}
+
+        /* Metric cards */
+        [data-testid="stMetricValue"] {{
+            font-size: 1.1rem !important;
+        }}
+
+        /* Plotly charts — prevent overflow */
+        .js-plotly-plot {{
+            max-width: 100% !important;
+        }}
+
+        /* Sliders full-width */
+        .stSlider {{
+            width: 100% !important;
+        }}
+
+        /* Number inputs */
+        .stNumberInput {{
+            width: 100% !important;
+        }}
+
+        /* Tabs scroll on mobile */
+        .stTabs [data-baseweb="tab-list"] {{
+            overflow-x: auto !important;
+            flex-wrap: nowrap !important;
+            -webkit-overflow-scrolling: touch !important;
+        }}
+
+        /* Expander padding */
+        [data-testid="stExpander"] > div[data-testid="stExpanderDetails"] {{
+            padding: 0.5rem !important;
+        }}
+
+        /* Form submit button full-width on mobile */
+        .stFormSubmitButton > button,
+        .stButton > button {{
+            width: 100% !important;
+        }}
+
+        /* Select boxes full-width */
+        .stSelectbox {{
+            width: 100% !important;
+        }}
+
+        /* Inputs padding touch-friendly */
+        .stTextInput input,
+        .stNumberInput input,
+        .stSelectbox select {{
+            min-height: 2.5rem !important;
+            font-size: 1rem !important;
+        }}
+
+        /* Predict page: metrics row spacing */
+        [data-testid="stMetric"] {{
+            padding: 0.5rem 0 !important;
+        }}
+
+        /* Scrollable gauge chart container */
+        .js-plotly-plot .plotly {{
+            overflow: hidden !important;
+        }}
+    }}
+
+    @media (max-width: 480px) {{
+        /* Very small phones: stats become 1 column */
+        .hero-stat-cell {{
+            flex: 1 1 100% !important;
+        }}
+        /* Company facts 1 column */
+        .company-facts-grid {{
+            grid-template-columns: 1fr !important;
+        }}
+    }}
     </style>
     """, unsafe_allow_html=True)
 
@@ -537,7 +679,7 @@ def page_home():
     ]):
         br = "border-right:1px solid #2A2A2A;" if i < 3 else ""
         hero_stats_html += (
-            f'<div style="padding:1.1rem 1.75rem;{br}background:#1C1C1C">'
+            f'<div class="hero-stat-cell" style="padding:1.1rem 1.75rem;{br}background:#1C1C1C">'
             f'<div style="font-size:1.75rem;font-weight:800;color:#FFFFFF;'
             f'letter-spacing:-0.04em;line-height:1">{v}</div>'
             f'<div style="font-size:0.62rem;font-weight:600;letter-spacing:0.1em;'
@@ -546,32 +688,34 @@ def page_home():
         )
 
     st.markdown(f"""
-    <div style="background:#141414;padding:4.5rem 3rem 4rem;
+    <div class="hero-outer" style="background:#141414;padding:4.5rem 3rem 4rem;
                 border-bottom:3px solid {GOLD};">
         <div style="display:inline-flex;align-items:center;gap:8px;
                     background:rgba(232,160,32,0.10);
                     border:1px solid rgba(232,160,32,0.25);
-                    border-radius:2px;padding:5px 14px;margin-bottom:36px">
+                    border-radius:2px;padding:5px 14px;margin-bottom:36px;
+                    flex-wrap:wrap">
             <span style="width:5px;height:5px;background:{GOLD};border-radius:50%;
                          display:inline-block;flex-shrink:0"></span>
-            <span style="font-size:0.63rem;font-weight:700;letter-spacing:0.15em;
+            <span style="font-size:0.63rem;font-weight:700;letter-spacing:0.12em;
                          text-transform:uppercase;color:{GOLD}">
                 Groupe Addoha &nbsp;·&nbsp; AI Capstone Project &nbsp;·&nbsp; 2026
             </span>
         </div>
-        <div style="font-size:3.75rem;font-weight:800;color:#FFFFFF;
-                    line-height:1.0;letter-spacing:-0.04em;margin-bottom:1.5rem">
+        <div class="hero-title" style="font-size:clamp(2rem,6vw,3.75rem);font-weight:800;color:#FFFFFF;
+                    line-height:1.05;letter-spacing:-0.04em;margin-bottom:1.25rem">
             AI Investment<br>
             <span style="color:{GOLD}">Decision Agent</span>
         </div>
-        <div style="font-size:1rem;font-weight:300;color:#909090;line-height:1.75;
-                    max-width:560px;margin-bottom:3rem">
+        <div class="hero-subtitle" style="font-size:clamp(0.875rem,2vw,1rem);font-weight:300;
+                    color:#909090;line-height:1.75;
+                    max-width:560px;margin-bottom:2.5rem">
             End-to-end machine learning for Moroccan real estate investment analysis.
             Predict ROI, classify risk, estimate time-to-profit, and get explainable
             Pursue&nbsp;/&nbsp;Adjust&nbsp;/&nbsp;Reject recommendations — in under 2 seconds.
         </div>
-        <div style="display:flex;border:1px solid #2A2A2A;border-radius:3px;
-                    overflow:hidden;width:fit-content">
+        <div class="hero-stats-row" style="display:flex;border:1px solid #2A2A2A;border-radius:3px;
+                    overflow:hidden;width:fit-content;max-width:100%">
             {hero_stats_html}
         </div>
     </div>
@@ -611,7 +755,7 @@ def page_home():
                 addressing a housing deficit exceeding 400,000 units nationwide.
             </div>
         </div>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:1px;
+        <div class="company-facts-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:1px;
                     background:#E8E8E8;border:1px solid #E8E8E8;
                     border-radius:4px;overflow:hidden">
             {company_facts_html}
@@ -946,21 +1090,22 @@ def page_home():
         )
 
     st.markdown(f"""
-    <div style="background:#141414;margin-top:3rem;padding:2.25rem 3rem;
-                border-top:3px solid {GOLD};
-                display:flex;align-items:center;
-                justify-content:space-between;flex-wrap:wrap;gap:1.5rem">
-        <div>
-            <div style="font-size:1.25rem;font-weight:700;color:#FFFFFF;
-                        letter-spacing:-0.02em;margin-bottom:5px">
-                Ready to analyse an investment?
+    <div style="background:#141414;margin-top:3rem;padding:2.25rem 1.5rem;
+                border-top:3px solid {GOLD}">
+        <div class="cta-strip-inner" style="display:flex;align-items:center;
+                    justify-content:space-between;flex-wrap:wrap;gap:1.5rem">
+            <div>
+                <div style="font-size:1.25rem;font-weight:700;color:#FFFFFF;
+                            letter-spacing:-0.02em;margin-bottom:5px">
+                    Ready to analyse an investment?
+                </div>
+                <div style="font-size:0.875rem;color:#666;font-weight:300">
+                    Select <span style="color:{GOLD};font-weight:600">Predict</span>
+                    in the sidebar to run a full ML analysis on any project.
+                </div>
             </div>
-            <div style="font-size:0.875rem;color:#666;font-weight:300">
-                Select <span style="color:{GOLD};font-weight:600">Predict</span>
-                in the sidebar to run a full ML analysis on any project.
-            </div>
+            <div class="cta-strip-kpis" style="display:flex;gap:2rem">{cta_items_html}</div>
         </div>
-        <div style="display:flex;gap:2rem">{cta_items_html}</div>
     </div>
     """, unsafe_allow_html=True)
 
