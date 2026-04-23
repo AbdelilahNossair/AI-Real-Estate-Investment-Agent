@@ -516,12 +516,7 @@ def _sidebar():
             if meta_path.exists():
                 with open(meta_path) as f:
                     meta = json.load(f)
-                st.caption(f"Trained: {meta.get('training_date','N/A')[:10]}")
-                m = meta.get("metrics", {})
-                if "roi" in m:
-                    st.metric("ROI R²", f"{m['roi']['r2']:.3f}")
-                if "recommendation" in m:
-                    st.metric("Rec F1", f"{m['recommendation']['f1_macro']:.3f}")
+
         else:
             st.error("Models not found — run training first")
 
